@@ -57,6 +57,7 @@ def convert_urls_to_speech(text):
     # Use '点' for periods in known domains, no extra spaces.
     text = re.sub(r'\.vi\.fyi\b', '点vi点fyi', text)
     text = re.sub(r'\.weiai\.ai\b', '点weiai点ai', text)
+    text = re.sub(r'\.viaifoundation\.org\b', '点viaifoundation点org', text)
     
     # Step 3: Handle votd/ting prefixes
     # Removed spelling spaces to avoid extra gaps.
@@ -186,6 +187,8 @@ def restore_pronunciation_for_display(text):
     text = re.sub(r"s\s*o\s*h\s*[点點]\s*v\s*i\s*[点點]\s*f\s*y\s*i", "soh.vi.fyi", text, flags=re.IGNORECASE)
     text = re.sub(r"v\s*o\s*t\s*d\s*[点點]\s*v\s*i\s*[点點]\s*f\s*y\s*i", "votd.vi.fyi", text, flags=re.IGNORECASE)
     text = re.sub(r"t\s*i\s*n\s*g\s*[点點]\s*v\s*i\s*[点點]\s*f\s*y\s*i", "ting.vi.fyi", text, flags=re.IGNORECASE)
+    text = re.sub(r"s\s*h\s*e\s*m\s*a\s*[点點]\s*v\s*i\s*[点點]\s*f\s*y\s*i", "shema.vi.fyi", text, flags=re.IGNORECASE)
+    text = re.sub(r"h\s*e\s*a\s*r\s*[点點]\s*v\s*i\s*[点點]\s*f\s*y\s*i", "hear.vi.fyi", text, flags=re.IGNORECASE)
 
     return text
 
